@@ -31,18 +31,25 @@ This is a simplified backend system for managing events and attendees using Djan
 ## 🚀 Setup Instructions
 
 ### 🔧 1. Clone the Repo
-git clone https://github.com/your-username/event-management-backend.git
+```
+git clone https://github.com/salonapaliwal7/event-mgmt-system.git
 cd event-management-backend
+```
 
 ### 🐍 2. Create and Activate Virtual Environment
+```
 python3 -m venv venv
 source venv/bin/activate  # Mac/Linux
 venv\Scripts\activate     # Windows
+```
 
 ### 📦 3. Install Dependencies
+```
 pip install -r requirements.txt
+```
 
 ### 🛠️ 4. Configure PostgreSQL (in settings.py)
+```
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
@@ -53,25 +60,33 @@ DATABASES = {
         'PORT': '5432',
     }
 }
+```
 CREATE DATABASE event_db;
 
 ### 📂 5. Apply Migrations
+```
 python manage.py makemigrations
 python manage.py migrate
+```
 
 ### 🚦 6. Run the Server
+```
 python manage.py runserver
 Visit: http://localhost:8000
+```
 
 
 
 🧪 Run Tests
+```
 pytest
+```
 
 
 🧾 API Endpoints
 
 📍 1. Create Event
+```
 curl --location 'http://localhost:8000/events/' \
 --header 'Content-Type: application/json' \
 --data '{
@@ -81,24 +96,34 @@ curl --location 'http://localhost:8000/events/' \
   "end_time": "2025-09-01T09:00:00Z",
   "max_capacity": 3
 }'
+```
 
 📍 2. List Upcoming Events
+```
 curl --location 'http://localhost:8000/events/'
+```
 
 
 📍 3. Register Attendee for Event
+
+```
 curl --location 'http://localhost:8000/events/1/register/' \
 --header 'Content-Type: application/json' \
 --data-raw '{
   "name": "Smith",
   "email": "smith@example.com"
 }'
+```
 
 📍 4. List Attendees for Event
+```
 curl http://localhost:8000/1/attendees/
+```
 
 📍 5. API Docs (Swagger)
+```
 Visit: http://localhost:8000/swagger/
+```
 
 
 🧠 Assumptions
